@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WARNING</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Courier New', Courier, monospace;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .warning-label {
+      font-size: 1rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #ff0000;
+      text-shadow:
+        0 0 5px #ff0000,
+        0 0 10px #ff0000,
+        0 0 20px #ff0000;
+      margin-bottom: 16px;
+      animation: flicker 3s infinite;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: #ff0000;
+      text-shadow:
+        0 0 6px #ff0000,
+        0 0 14px #ff0000,
+        0 0 28px #ff0000;
+      letter-spacing: 0.12em;
+      margin-bottom: 36px;
+      animation: flicker 4s infinite 1.5s;
+    }
+
+    .warning-btn {
+      display: inline-block;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      color: #ff0000;
+      text-shadow:
+        0 0 7px #ff0000,
+        0 0 15px #ff0000,
+        0 0 30px #ff1111,
+        0 0 60px #ff0000;
+      background: none;
+      border: 2px solid #ff0000;
+      box-shadow:
+        0 0 8px #ff0000,
+        0 0 20px #ff0000,
+        inset 0 0 8px rgba(255, 0, 0, 0.1);
+      padding: 24px 40px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+      animation: pulse-border 2s infinite;
+    }
+
+    .warning-btn:hover {
+      color: #fff;
+      text-shadow:
+        0 0 7px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #ff0000,
+        0 0 80px #ff0000;
+      box-shadow:
+        0 0 20px #ff0000,
+        0 0 50px #ff0000,
+        inset 0 0 20px rgba(255, 0, 0, 0.2);
+      transform: scale(1.03);
+    }
+
+    .warning-btn:active {
+      transform: scale(0.97);
+    }
+
+    .reveal {
+      margin-top: 40px;
+      font-size: clamp(1.4rem, 4vw, 2.6rem);
+      font-weight: bold;
+      color: #ff0000;
+      text-shadow:
+        0 0 10px #ff0000,
+        0 0 25px #ff0000,
+        0 0 50px #ff0000;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.8s ease, max-height 0.8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      max-height: 200px;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      92%       { opacity: 1; }
+      93%       { opacity: 0.3; }
+      94%       { opacity: 1; }
+      96%       { opacity: 0.5; }
+      97%       { opacity: 1; }
+    }
+
+    @keyframes pulse-border {
+      0%, 100% {
+        box-shadow: 0 0 8px #ff0000, 0 0 20px #ff0000, inset 0 0 8px rgba(255,0,0,0.1);
+      }
+      50% {
+        box-shadow: 0 0 15px #ff0000, 0 0 40px #ff0000, inset 0 0 15px rgba(255,0,0,0.2);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="warning-label">⚠ &nbsp; Warning &nbsp; ⚠</div>
+    <div class="subtitle">The Truth Hurts Sometimes</div>
+
+    <button class="warning-btn" onclick="reveal()" id="btn">
+      DO NOT CLICK THIS IF YOU DON'T WANT TO KNOW
+    </button>
+
+    <div class="reveal" id="reveal">
+      YOU WERE WARNED.
+    </div>
+  </div>
+
+  <script>
+    function reveal() {
+      const btn = document.getElementById('btn');
+      const msg = document.getElementById('reveal');
+      btn.disabled = true;
+      btn.style.opacity = '0.4';
+      btn.style.cursor = 'default';
+      msg.classList.add('show');
+      setTimeout(() => {
+        window.location.href = 'https://important19012841.vercel.app';
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
